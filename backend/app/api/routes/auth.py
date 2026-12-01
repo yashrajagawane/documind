@@ -107,6 +107,7 @@ async def refresh(
         select(RefreshSession, User)
         .join(User, User.id == RefreshSession.user_id)
         .where(RefreshSession.token_hash == hash_refresh_token(refresh_token))
+        .with_for_update(of=RefreshSession)
     )
     session_user = row.one_or_none()
     if not session_user:
