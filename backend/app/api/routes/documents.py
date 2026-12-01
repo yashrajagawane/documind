@@ -65,7 +65,9 @@ def content_disposition(disposition: str, filename: str) -> str:
 async def upload_document(
     response: Response,
     file: UploadFile = File(...),
-    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
+    idempotency_key: str | None = Header(
+        default=None, alias="Idempotency-Key", max_length=255
+    ),
     user_id: UUID = Depends(get_current_user_id),
     db: AsyncSession = Depends(get_db_session),
 ) -> Document:
