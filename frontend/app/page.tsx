@@ -39,12 +39,21 @@ export default function HomePage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [signOutNotice, setSignOutNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const handleSignOut = async () => {
     queryClient.clear();
-    await signOut();
-    router.replace("/");
+    try {
+      await signOut();
+      setSignOutNotice(null);
+    } catch {
+      setSignOutNotice(
+        "You were signed out on this page, but the server could not revoke the session. Reconnect and sign out again before leaving this device."
+      );
+    } finally {
+      router.replace("/");
+    }
   };
 
   const getFriendlyAuthError = (rawMessage: string): string => {
@@ -115,6 +124,11 @@ export default function HomePage() {
         <h1 id="auth-heading">
           {mode === "login" ? "Welcome back." : "Create your workspace."}
         </h1>
+        {signOutNotice && (
+          <p className="form-error" role="alert">
+            {signOutNotice}
+          </p>
+        )}
         <p className="muted">Secure document intelligence starts with a private account.</p>
         <form onSubmit={submit}>
           <label htmlFor="email">Email</label>

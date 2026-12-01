@@ -43,9 +43,12 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
   }, []);
 
   const signOut = useCallback(async () => {
-    await apiFetch<void>("/auth/logout", { method: "POST" });
-    setAccessToken(null);
-    setUser(null);
+    try {
+      await apiFetch<void>("/auth/logout", { method: "POST" });
+    } finally {
+      setAccessToken(null);
+      setUser(null);
+    }
   }, []);
 
   useEffect(() => {
