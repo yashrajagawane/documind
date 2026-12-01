@@ -160,51 +160,63 @@ export async function* apiStreamSSE(
   const decoder = new TextDecoder();
   let buffer = "";
 
-  while (true) {
-    let chunk: ReadableStreamReadResult<Uint8Array>;
-    try {
-      chunk = await reader.read();
-    } catch (err) {
-      // AbortError is a clean cancellation — not a failure
-      if (err instanceof DOMException && err.name === "AbortError") return;
-      throw err;
-    }
-    const { done, value } = chunk;
-    if (done) break;
+  try {
+    while (true) {
+      let chunk: ReadableStreamReadResult<Uint8Array>;
+      try {
+        chunk = await reader.read();
+      } catch (err) {
+        // AbortError is a clean cancellation — not a failure
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        throw err;
+      }
+      const { done, value } = chunk;
+      if (done) {
+        buffer += decoder.decode();
+        break;
+      }
 
-    buffer += decoder.decode(value, { stream: true });
-    const parts = buffer.split("\n\n");
-    buffer = parts.pop() ?? "";
+      buffer += decoder.decode(value, { stream: true });
+      const parts = buffer.split("\n\n");
+      buffer = parts.pop() ?? "";
 
-    for (const part of parts) {
-      if (!part.trim()) continue;
-      const lines = part.split("\n");
-      let eventType = "message";
-      let dataText = "";
+      for (const part of parts) {
+        if (!part.trim()) continue;
+        const lines = part.split("\n");
+        let eventType = "message";
+        const dataLines: string[] = [];
 
-      for (const line of lines) {
-        if (line.startsWith("event:")) {
-          eventType = line.slice(6).trim();
-        } else if (line.startsWith("data:")) {
-          dataText = line.slice(5).trim();
+        for (const line of lines) {
+          if (line.startsWith("event:")) {
+            eventType = line.slice(6).trim();
+          } else if (line.startsWith("data:")) {
+            dataLines.push(line.slice(5).replace(/^ /, ""));
+          }
+        }
+
+        if (dataLines.length > 0) {
+          yield { event: eventType, data: dataLines.join("\n") };
         }
       }
-
-      if (dataText) {
-        yield { event: eventType, data: dataText };
-      }
     }
+  } finally {
+    try {
+      await reader.cancel();
+    } catch {
+      // Cancellation is best-effort after completion or an aborted request.
+    }
+    reader.releaseLock();
   }
 
   if (buffer.trim()) {
     const lines = buffer.split("\n");
     let eventType = "message";
-    let dataText = "";
+    const dataLines: string[] = [];
     for (const line of lines) {
       if (line.startsWith("event:")) eventType = line.slice(6).trim();
-      else if (line.startsWith("data:")) dataText = line.slice(5).trim();
+      else if (line.startsWith("data:")) dataLines.push(line.slice(5).replace(/^ /, ""));
     }
-    if (dataText) yield { event: eventType, data: dataText };
+    if (dataLines.length > 0) yield { event: eventType, data: dataLines.join("\n") };
   }
 }
 
