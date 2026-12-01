@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { DocumentPreview as DocumentPreviewType } from "@/lib/types";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { apiDownload } from "@/lib/api";
@@ -30,20 +30,25 @@ export function DocumentPreview({
   const [copiedTableIndex, setCopiedTableIndex] = useState<number | null>(null);
 
   // Original file state
-  const [fetchedBlobUrl, setFetchedBlobUrl] = useState<string | null>(null);
+  const [fetchedBlob, setFetchedBlob] = useState<{ documentId: string; url: string } | null>(null);
   const [loadingRaw, setLoadingRaw] = useState(false);
   const [rawError, setRawError] = useState<string | null>(null);
-  const [prevDocId, setPrevDocId] = useState(preview.id);
+  const rawRequestGeneration = useRef(0);
 
-  // Synchronize state during render when switching documents
-  if (preview.id !== prevDocId) {
-    setPrevDocId(preview.id);
+  useEffect(() => {
+    rawRequestGeneration.current += 1;
     setActiveTab("markdown");
+    setViewMode("rendered");
     setLoadingRaw(false);
     setRawError(null);
-  }
+    setFetchedBlob(null);
+    return () => {
+      rawRequestGeneration.current += 1;
+    };
+  }, [preview.id]);
 
-  const effectiveRawUrl = rawBlobUrl || fetchedBlobUrl;
+  const effectiveRawUrl =
+    rawBlobUrl || (fetchedBlob?.documentId === preview.id ? fetchedBlob.url : null);
 
   const tables = preview.tables ?? [];
   const wordCount = preview.metadata?.word_count ?? 0;
@@ -57,11 +62,11 @@ export function DocumentPreview({
   // Clean up object URLs on unmount
   useEffect(() => {
     return () => {
-      if (fetchedBlobUrl) {
-        URL.revokeObjectURL(fetchedBlobUrl);
+      if (fetchedBlob) {
+        URL.revokeObjectURL(fetchedBlob.url);
       }
     };
-  }, [fetchedBlobUrl]);
+  }, [fetchedBlob]);
 
   const loadOriginalFile = useCallback(async () => {
     if (effectiveRawUrl || loadingRaw) return;
@@ -69,16 +74,24 @@ export function DocumentPreview({
       setRawError("Authentication token is required to load the original file.");
       return;
     }
+    const requestGeneration = ++rawRequestGeneration.current;
+    const requestedDocumentId = preview.id;
     setLoadingRaw(true);
     setRawError(null);
     try {
-      const blob = await apiDownload(`/documents/${preview.id}/raw`, accessToken);
+      const blob = await apiDownload(`/documents/${requestedDocumentId}/raw`, accessToken);
       const url = URL.createObjectURL(blob);
-      setFetchedBlobUrl(url);
+      if (requestGeneration !== rawRequestGeneration.current) {
+        URL.revokeObjectURL(url);
+        return;
+      }
+      setFetchedBlob({ documentId: requestedDocumentId, url });
     } catch (err) {
-      setRawError(err instanceof Error ? err.message : "Failed to load original document.");
+      if (requestGeneration === rawRequestGeneration.current) {
+        setRawError(err instanceof Error ? err.message : "Failed to load original document.");
+      }
     } finally {
-      setLoadingRaw(false);
+      if (requestGeneration === rawRequestGeneration.current) setLoadingRaw(false);
     }
   }, [effectiveRawUrl, loadingRaw, accessToken, preview.id]);
 
