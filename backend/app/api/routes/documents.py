@@ -15,7 +15,7 @@ from fastapi import (
     UploadFile,
     status,
 )
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_user_id
@@ -267,13 +267,33 @@ async def delete_document(
     )
     if not document:
         raise HTTPException(status_code=404, detail="Document not found.")
-    await storage.delete(document.storage_key)
+    # Fence any active worker before removing external data. A retry of this
+    # endpoint can safely continue cleanup if an external store is unavailable.
+    document.status = "deleting"
+    await db.execute(
+        update(ProcessingJob)
+        .where(
+            ProcessingJob.document_id == document_id,
+            ProcessingJob.status.in_(("queued", "claimed", "retryable")),
+        )
+        .values(status="cancelled", lease_token=None, lease_expires_at=None)
+    )
+    await db.commit()
+
     try:
-        from app.indexing.qdrant import IndexingUnavailable, QdrantIndexer
+        from app.indexing.qdrant import QdrantIndexer
 
         await QdrantIndexer().delete_document_points(user_id, document_id)
-    except (IndexingUnavailable, Exception):
-        pass
+    except Exception as error:
+        raise HTTPException(
+            status_code=503, detail="Document vector cleanup is incomplete; retry deletion."
+        ) from error
+    try:
+        await storage.delete(document.storage_key)
+    except StorageError as error:
+        raise HTTPException(
+            status_code=503, detail="Document storage cleanup is incomplete; retry deletion."
+        ) from error
     await db.delete(document)
     await db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
