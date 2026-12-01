@@ -10,7 +10,7 @@ class ChatHistoryItem(BaseModel):
 
 class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=4000)
-    history: list[ChatHistoryItem] = Field(default_factory=list)
+    history: list[ChatHistoryItem] = Field(default_factory=list, max_length=12)
 
 
 class Citation(BaseModel):
