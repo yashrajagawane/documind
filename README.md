@@ -771,6 +771,17 @@ DocuMind is an actively developed open-source project with deployment and operat
 
 The implementation plan and evidence templates live in the [deployment completion plan](docs/DEPLOYMENT-COMPLETION-PLAN.md), [staging qualification report](docs/STAGING-QUALIFICATION-REPORT.md), and [production launch report](docs/PRODUCTION-LAUNCH-REPORT.md). Do not treat the repository checklist or CI result as production approval.
 
+### Code review update — 2026-12-01
+
+A repository-wide code review addressed several security and reliability edge cases:
+
+- Chat streaming now shares the chat rate limit; submitted history is capped and untrusted prompt values are escaped before being inserted into the grounding prompt.
+- Document indexing failures now enter the processing retry path. Deletion cancels active jobs, cleans external data before removing the database row, and remains retryable if storage cleanup fails.
+- Upload names and download headers are sanitized, idempotency keys and bcrypt password byte lengths are bounded, and refresh-token rotation locks the session row.
+- Readiness checks include configured Redis dependencies. Document preview state is isolated by document, streamed response readers are cleaned up, and failed sign-out still clears local credentials.
+
+These changes improve repository behavior but do not replace live staging qualification, provider checks, a restore rehearsal, or the production launch gates listed above. Automated test suites were not run as part of this review.
+
 Operational and product limitations that remain relevant regardless of phase status:
 
 - **Resource profile** — Intensive Docling parsing needs at least 4 GB RAM allocated to the worker; size using representative workloads rather than a generic host recommendation.
