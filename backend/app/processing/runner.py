@@ -61,15 +61,11 @@ async def run_processing_job(job_id: UUID) -> None:
     try:
         async with storage.materialize(storage_key) as source:
             parsed = await asyncio.to_thread(processor.process, source)
-            from app.indexing.qdrant import IndexingUnavailable
             from app.indexing.runner import index_artifact
 
-            try:
-                await index_artifact(user_id, document_id, 1, parsed.markdown)
-            except IndexingUnavailable as error:
-                logger.error("Vector indexing unavailable: %s", error)
-            except Exception as exc:
-                logger.exception("Unexpected error during indexing")
+            # A document is not ready for grounded chat until its index is durable.
+            # Let indexing failures enter the same bounded retry path as parse failures.
+            await index_artifact(user_id, document_id, 1, parsed.markdown)
         async with AsyncSessionFactory() as db:
             finalized = await db.execute(
                 update(ProcessingJob)
