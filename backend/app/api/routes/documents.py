@@ -2,7 +2,11 @@ import asyncio
 import html
 import json
 import mimetypes
+import re
+import unicodedata
 from pathlib import Path
+from pathlib import PureWindowsPath
+from urllib.parse import quote
 from uuid import UUID
 
 from fastapi import (
@@ -38,11 +42,23 @@ storage = get_storage()
 def safe_original_name(filename: str | None) -> tuple[str, str]:
     if not filename:
         raise HTTPException(status_code=422, detail="A filename is required.")
-    original_name = Path(filename).name
+    original_name = "".join(
+        character
+        for character in PureWindowsPath(filename).name
+        if unicodedata.category(character) != "Cc"
+    ).strip()
+    if not original_name or len(original_name) > 512:
+        raise HTTPException(status_code=422, detail="The filename is invalid or too long.")
     suffix = Path(original_name).suffix.lower()
     if not original_name or suffix not in settings.allowed_upload_extensions:
         raise HTTPException(status_code=415, detail="That file type is not supported.")
     return original_name, suffix
+
+
+def content_disposition(disposition: str, filename: str) -> str:
+    """Build a header-safe ASCII fallback and RFC 5987 UTF-8 filename."""
+    fallback = re.sub(r"[^A-Za-z0-9._-]", "_", filename).strip("._") or "document"
+    return f'{disposition}; filename="{fallback}"; filename*=UTF-8\'\'{quote(filename, safe="")}'
 
 
 @router.post("", response_model=DocumentSummary, status_code=status.HTTP_201_CREATED)
@@ -204,7 +220,7 @@ async def get_raw_document(
         content=body,
         media_type=media_type,
         headers={
-            "Content-Disposition": f'inline; filename="{document.original_name}"',
+            "Content-Disposition": content_disposition("inline", document.original_name),
             "Content-Type": media_type,
         },
     )
@@ -230,7 +246,9 @@ async def export_document(
         return Response(
             content=body,
             media_type=media_type,
-            headers={"Content-Disposition": f'attachment; filename="{document.original_name}"'},
+            headers={
+                "Content-Disposition": content_disposition("attachment", document.original_name)
+            },
         )
 
     if document.status != "ready" or not document.structured_json:
@@ -252,7 +270,9 @@ async def export_document(
     return Response(
         content=body,
         media_type=media_type,
-        headers={"Content-Disposition": f'attachment; filename="{filename}.{extension}"'},
+        headers={
+            "Content-Disposition": content_disposition("attachment", f"{filename}.{extension}")
+        },
     )
 
 
