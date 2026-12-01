@@ -124,7 +124,7 @@ class InMemoryRateLimitMiddleware(BaseHTTPMiddleware):
             return "auth"
         if request.method == "POST" and path.endswith("/documents"):
             return "upload"
-        if request.method == "POST" and path.endswith("/chat"):
+        if request.method == "POST" and path.endswith(("/chat", "/chat/stream")):
             return "chat"
         return None
 
