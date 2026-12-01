@@ -46,6 +46,7 @@ async def run_processing_job(job_id: UUID) -> None:
         document_id = claim.scalar_one_or_none()
         if document_id is None:
             return
+        claimed_document_id = document_id
         document = await db.get(Document, document_id)
         if document is None:
             await db.rollback()
@@ -79,11 +80,26 @@ async def run_processing_job(job_id: UUID) -> None:
                 )
                 .returning(ProcessingJob.document_id)
             )
-            document_id = finalized.scalar_one_or_none()
-            if document_id is None:
+            finalized_document_id = finalized.scalar_one_or_none()
+            if finalized_document_id is None:
                 await db.rollback()
+                async with AsyncSessionFactory() as state_db:
+                    current_status = await state_db.scalar(
+                        select(Document.status).where(Document.id == claimed_document_id)
+                    )
+                if current_status in (None, "deleting"):
+                    try:
+                        from app.indexing.qdrant import QdrantIndexer
+
+                        await QdrantIndexer().delete_document_points(user_id, claimed_document_id)
+                    except Exception:
+                        logger.exception(
+                            "Could not remove stale vector points after document deletion "
+                            "document_id=%s",
+                            claimed_document_id,
+                        )
                 return
-            document = await db.get(Document, document_id)
+            document = await db.get(Document, finalized_document_id)
             if document is None:
                 await db.rollback()
                 return
