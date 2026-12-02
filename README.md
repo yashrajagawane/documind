@@ -78,7 +78,7 @@
 
 ## What is DocuMind?
 
-Most document Q&A tools treat documents as unstructured blobs of text: they strip tables, ignore layout hierarchy, pass untrusted text straight to an LLM, and let the model hallucinate citations.
+Many document Q&A systems flatten files into plain text, losing tables and layout context. DocuMind keeps document structure available during retrieval and resolves citations from indexed source metadata.
 
 **DocuMind** is an open-source document intelligence platform designed for self-hosting and technical or structured documents. It preserves tables and headings during parsing, indexes content locally with open-source embeddings, and can synthesize answers using Google Gemini while constructing citations on the server from verified vector search metadata.
 
