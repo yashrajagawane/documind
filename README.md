@@ -833,7 +833,7 @@ npm test
 npm run build
 ```
 
-Please ensure all tests pass and code compiles before submitting a pull request. Refer to the [Architecture Decision Records](docs/ARCHITECTURE-DECISIONS.md) before proposing significant architectural changes.
+Before opening a pull request, run the checks relevant to your change and include their results in the description. Review the [Architecture Decision Records](docs/ARCHITECTURE-DECISIONS.md) before proposing significant architectural changes.
 
 ### Continuous integration
 
