@@ -28,7 +28,7 @@
 
 <br/>
 
-[Get Started](#quick-start) &middot; [Capabilities](#what-is-documind) &middot; [Architecture](#system-architecture) &middot; [Security](#trust--security-guarantees) &middot; [Deploy](#production-deployment) &middot; [Operations](#observability--recovery) &middot; [Docs](#documentation-index)
+[Get Started](#quick-start) &middot; [Explore capabilities](#what-is-documind) &middot; [Understand the architecture](#system-architecture) &middot; [Review security](#trust--security-guarantees) &middot; [Deploy](#production-deployment) &middot; [Operate](#observability--recovery) &middot; [Browse documentation](#documentation-index)
 
 </div>
 
