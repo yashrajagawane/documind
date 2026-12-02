@@ -30,6 +30,8 @@
 
 [Get Started](#quick-start) &middot; [Explore capabilities](#what-is-documind) &middot; [Understand the architecture](#system-architecture) &middot; [Review security](#trust--security-guarantees) &middot; [Deploy](#production-deployment) &middot; [Operate](#observability--recovery) &middot; [Browse documentation](#documentation-index)
 
+<sub>Self-hosted document intelligence · Local embeddings · Source-grounded answers</sub>
+
 </div>
 
 ---
