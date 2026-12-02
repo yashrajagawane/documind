@@ -102,7 +102,7 @@ Many document Q&A systems flatten files into plain text, losing tables and layou
 | Deployment shape | Docker Compose on a single host, with a separate hardened production overlay |
 | Source of truth | PostgreSQL owns accounts, document metadata, and processing lifecycle; vectors are rebuildable |
 
-DocuMind is designed for private, single-host deployments and portfolio-scale use. Before treating it as a production service, complete the live qualification steps described in the deployment runbook and status section below.
+**Deployment scope:** DocuMind targets self-hosted, single-host deployments. Repository deployment tooling is provided, but a live environment must still pass the qualification gates in the [production runbook](docs/DEPLOYMENT-PRODUCTION.md) and [project status](#project-status--limitations) before production use.
 
 ### Who it is for
 
