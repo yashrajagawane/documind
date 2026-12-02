@@ -96,6 +96,8 @@ Many document Q&A systems flatten files into plain text, losing tables and layou
 
 ### At a Glance
 
+The flow is simple: upload a file, let the worker extract and index its structure, then ask questions against retrieved passages.
+
 | Area | Current behavior |
 |---|---|
 | Supported uploads | PDF, DOCX, XLSX, PPTX, TXT, CSV, and Markdown; default maximum size is 25 MB |
