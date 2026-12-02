@@ -84,11 +84,11 @@ Many document Q&A systems flatten files into plain text, losing tables and layou
 
 ### Core Capabilities
 
-- **Structure-Preserving Parsing** — IBM Docling extracts layout hierarchy, multi-column reading order, and tabular data into clean Markdown.
+- **Structure-aware parsing** — IBM Docling extracts layout hierarchy, multi-column reading order, and tabular data into Markdown for downstream indexing.
 - **Local Semantic Retrieval** — Embeds document sections locally using `all-MiniLM-L6-v2` (384-d) via Sentence Transformers, without leaking embedding requests to external APIs.
 - **Grounded Conversational Q&A** — Generates answers with Gemini 3.8 Flash bounded by strict `<DOCUMENT_EVIDENCE>` delimiters.
 - **Server-Constructed Citations** — Chunk IDs, section titles, and relevance scores are assembled by the backend from Qdrant metadata; the LLM cannot invent citations.
-- **Strict Tenant & Document Isolation** — All vector search queries enforce mandatory `user_id` and `document_id` payload filters.
+- **Tenant and document isolation** — Vector search queries apply mandatory `user_id` and `document_id` payload filters.
 
 ### At a Glance
 
