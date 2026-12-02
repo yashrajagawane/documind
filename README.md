@@ -119,7 +119,7 @@ Many document Q&A systems flatten files into plain text, losing tables and layou
 | Parsing should be recoverable | PostgreSQL job state, Celery delivery, leases, and scheduled reconciliation cooperate to recover stale work |
 | Derived search data should be replaceable | PostgreSQL and stored parsed artifacts can be used to rebuild the Qdrant index |
 
-These are implementation goals and controls, not a guarantee of perfect extraction, answer accuracy, or uninterrupted availability. Verify important source material directly in the document preview.
+These controls support inspectability and recovery; they do not guarantee perfect extraction, answer accuracy, or uninterrupted availability. Verify important source material in the document preview.
 
 <p align="right"><a href="#documind">↑ Back to top</a></p>
 
