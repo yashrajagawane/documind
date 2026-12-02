@@ -94,7 +94,7 @@ Many document Q&A systems flatten files into plain text, losing tables and layou
 - **Server-Constructed Citations** — Chunk IDs, section titles, and relevance scores are assembled by the backend from Qdrant metadata; the LLM cannot invent citations.
 - **Tenant and document isolation** — Vector search queries apply mandatory `user_id` and `document_id` payload filters.
 
-### At a Glance
+### Product snapshot
 
 The flow is simple: upload a file, let the worker extract and index its structure, then ask questions against retrieved passages.
 
