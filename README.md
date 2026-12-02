@@ -8,7 +8,7 @@
 
 **Private Documents. Structural Understanding. Verifiable Answers.**
 
-<img src="docs/assets/processing-loop.svg" alt="Animated flow from document upload to structure-aware parsing to cited answers" width="90%"/>
+<img src="docs/assets/processing-loop.svg" alt="Animated flow from document upload to structure-aware parsing to cited answers" width="90%" loading="lazy"/>
 
 *The self-hosted illustration uses a gentle loop, includes a static visual fallback, and honors reduced-motion preferences in viewers that support SVG motion preferences.*
 
