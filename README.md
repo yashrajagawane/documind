@@ -12,7 +12,7 @@
 
 *The self-hosted illustration uses a gentle loop, includes a static visual fallback, and honors reduced-motion preferences in viewers that support SVG motion preferences.*
 
-*An open-source workspace that turns complex documents into structured, searchable knowledge — with layout-aware parsing, local semantic vector search, and grounded answers backed by server-verified citations.*
+*An open-source document intelligence workspace for turning complex files into searchable knowledge. DocuMind combines layout-aware parsing, local semantic search, and grounded answers with citations assembled and checked by the server.*
 
 <br/>
 
