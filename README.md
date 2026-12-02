@@ -758,7 +758,7 @@ Detailed implementation guides, design records, and API contracts are available 
 
 ## Project Status & Limitations
 
-DocuMind is an actively developed open-source project with deployment and operations tooling in the repository. Tooling being present does not mean a production environment has been provisioned or qualified. The deployment status is:
+DocuMind is an actively developed open-source project with deployment and operations tooling in the repository. The repository state describes available tooling; live readiness depends on completing and recording the environment-specific qualification steps below.
 
 | Deployment phase | Repository status | Live environment status |
 |---|---|---|
