@@ -782,7 +782,9 @@ A repository-wide code review addressed several security and reliability edge ca
 
 These changes improve repository behavior but do not replace live staging qualification, provider checks, a restore rehearsal, or the production launch gates listed above. Automated test suites were not run as part of this review.
 
-Operational and product limitations that remain relevant regardless of phase status:
+### Operational considerations
+
+The following constraints apply even after the deployment phases are complete:
 
 - **Resource profile** — Intensive Docling parsing needs at least 4 GB RAM allocated to the worker; size using representative workloads rather than a generic host recommendation.
 - **External model processing** — Embeddings run locally, while grounded chat sends the user question and retrieved evidence to Gemini. Review provider data-handling terms before processing sensitive documents.
