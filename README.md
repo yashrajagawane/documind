@@ -815,7 +815,7 @@ Check the document status and backend/worker/scheduler logs, verify available me
 
 ## Contributing & Developer Workflow
 
-Contributions are welcome! Please follow these steps for local development:
+Contributions are welcome. Use the following commands to install the development dependencies and run the local quality checks:
 
 ```bash
 # Backend static checks and tests
