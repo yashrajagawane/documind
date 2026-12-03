@@ -48,7 +48,7 @@
 | Operate a hosted instance | [Production Deployment](#production-deployment) and [Operations & Troubleshooting](#operations--troubleshooting) |
 | Assess current release readiness | [Project Status & Limitations](#project-status--limitations) |
 
-> **New here?** Start with the [quick start](#quick-start), then follow [your first document](#your-first-document) to upload a file and explore its grounded answers.
+> **New here?** Start with the [quick start](#quick-start), then follow [your first document](#your-first-document) to upload a file and explore its grounded answers. The default setup runs locally with Docker Compose.
 
 <details>
 <summary><strong>Contents</strong></summary>
