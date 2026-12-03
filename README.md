@@ -103,7 +103,7 @@ The flow is simple: upload a file, let the worker extract and index its structur
 | Supported uploads | PDF, DOCX, XLSX, PPTX, TXT, CSV, and Markdown; default maximum size is 25 MB |
 | Processing | Durable Celery jobs, lease-based recovery, and visible per-document processing state |
 | Search | Local 384-dimensional embeddings with Qdrant filtering by owner and document |
-| Answers | Gemini-backed document Q&A when `GEMINI_API_KEY` is configured; deterministic no-evidence response otherwise |
+| Answers | Gemini-backed document Q&A when `GEMINI_API_KEY` is configured; a clear no-evidence response otherwise |
 | Exports | Parsed content as Markdown, text, JSON, HTML, or original upload |
 | Deployment shape | Docker Compose on a single host, with a separate hardened production overlay |
 | Source of truth | PostgreSQL owns accounts, document metadata, and processing lifecycle; vectors are rebuildable |
