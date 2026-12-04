@@ -15,6 +15,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 const STORAGE_KEY = "documind-theme";
 
 function getInitialTheme(): Theme {
+  // Avoid server-only browser APIs while still honoring a saved or system preference in the client.
   if (typeof window === "undefined") return "dark";
   try {
     const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
