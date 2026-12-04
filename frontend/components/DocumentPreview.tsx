@@ -33,6 +33,7 @@ export function DocumentPreview({
   const [fetchedBlob, setFetchedBlob] = useState<{ documentId: string; url: string } | null>(null);
   const [loadingRaw, setLoadingRaw] = useState(false);
   const [rawError, setRawError] = useState<string | null>(null);
+  // Invalidate responses from the previous document before they can replace this preview's file.
   const rawRequestGeneration = useRef(0);
 
   useEffect(() => {
