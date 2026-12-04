@@ -118,6 +118,7 @@ class QdrantIndexer:
         finally:
             await client.close()
 
+    # Enforce owner and document scope in the vector query, independent of UI filtering.
     async def search(
         self, user_id: UUID, document_id: UUID, query: str, limit: int, min_score: float
     ) -> list[RetrievedPoint]:
