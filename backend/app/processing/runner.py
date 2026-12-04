@@ -44,6 +44,7 @@ async def run_processing_job(job_id: UUID) -> None:
             .returning(ProcessingJob.document_id)
         )
         document_id = claim.scalar_one_or_none()
+        # The conditional update is the claim operation: only one worker can move queued to claimed.
         if document_id is None:
             return
         claimed_document_id = document_id
