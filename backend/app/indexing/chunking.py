@@ -36,6 +36,7 @@ def chunk_markdown(markdown: str, max_chars: int = 1200, overlap: int = 150) -> 
         while start < len(text):
             end = min(len(text), start + max_chars)
             if end < len(text):
+                # Prefer a paragraph boundary when it does not make the chunk too small.
                 boundary = text.rfind("\n\n", start, end)
                 if boundary > start + max_chars // 2:
                     end = boundary
