@@ -40,6 +40,7 @@ storage = get_storage()
 
 
 def safe_original_name(filename: str | None) -> tuple[str, str]:
+    # Treat both slash styles as separators because uploads can originate on Windows or POSIX.
     if not filename:
         raise HTTPException(status_code=422, detail="A filename is required.")
     original_name = "".join(
