@@ -43,6 +43,7 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
   }, []);
 
   const signOut = useCallback(async () => {
+    // Drop local access immediately even if the network request cannot revoke the server session.
     try {
       await apiFetch<void>("/auth/logout", { method: "POST" });
     } finally {
