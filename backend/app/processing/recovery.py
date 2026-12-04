@@ -19,6 +19,7 @@ async def recover_expired_processing_leases(now: datetime | None = None) -> int:
     checked_at = now or datetime.now(UTC)
     recovered = 0
     async with AsyncSessionFactory() as db:
+        # Skip locked rows so concurrent recovery workers can safely divide the backlog.
         rows = await db.execute(
             select(ProcessingJob, Document)
             .join(Document, Document.id == ProcessingJob.document_id)
