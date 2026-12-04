@@ -61,6 +61,7 @@ async def run_processing_job(job_id: UUID) -> None:
         await db.commit()
 
     try:
+        # Materialize abstracts local files and remote objects behind the same processing interface.
         async with storage.materialize(storage_key) as source:
             parsed = await asyncio.to_thread(processor.process, source)
             from app.indexing.runner import index_artifact
