@@ -157,6 +157,7 @@ export async function* apiStreamSSE(
   const reader = response.body?.getReader();
   if (!reader) throw new Error("Response body is not readable.");
 
+  // Decode incrementally because network chunks can split UTF-8 characters and SSE events.
   const decoder = new TextDecoder();
   let buffer = "";
 
