@@ -20,6 +20,7 @@ async def health_check(response: Response) -> HealthResponse:
 async def readiness_check(
     response: Response, db: AsyncSession = Depends(get_db_session)
 ) -> HealthResponse:
+    # Liveness stays lightweight; readiness checks dependencies needed to serve real requests.
     services = {"api": "healthy"}
     try:
         await db.execute(text("SELECT 1"))
