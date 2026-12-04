@@ -71,6 +71,7 @@ export function WorkspaceSplitter({
       }
     };
 
+    // Track on window so a quick drag continues even when the pointer leaves the divider.
     window.addEventListener("pointermove", handleMove);
     window.addEventListener("pointerup", handleEnd);
     window.addEventListener("pointercancel", handleEnd);
