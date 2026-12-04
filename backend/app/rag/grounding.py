@@ -14,6 +14,7 @@ class RetrievedChunk:
 
 
 def _escape_prompt_value(value: str) -> str:
+    # JSON escaping keeps document and chat text from breaking the prompt's structural markers.
     """Escape user/document text so it cannot close the surrounding prompt fences."""
     encoded = json.dumps(value, ensure_ascii=False)[1:-1]
     return encoded.replace("<", "\\u003c").replace(">", "\\u003e")
