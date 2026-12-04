@@ -47,6 +47,7 @@ async def chat(
             detail="Retrieval is not configured.",
         ) from error
     chunks = [RetrievedChunk(p.chunk_id, p.text, p.section, p.score, p.page) for p in points]
+    # Citations come from retrieved Qdrant metadata, never from model-generated text.
     if not chunks:
         return ChatResponse(answer=NO_EVIDENCE_MESSAGE, citations=[])
 
