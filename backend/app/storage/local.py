@@ -28,6 +28,7 @@ class LocalStorage:
         self.root.mkdir(parents=True, exist_ok=True)
 
     def _resolve(self, key: str) -> Path:
+        # Resolve symlinks and traversal before any operation touches the filesystem.
         path = (self.root / PurePosixPath(key)).resolve()
         if path != self.root and self.root not in path.parents:
             raise StorageError("Storage key escaped the private storage root.")
