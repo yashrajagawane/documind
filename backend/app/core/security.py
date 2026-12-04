@@ -49,4 +49,5 @@ def create_refresh_token() -> str:
 
 
 def hash_refresh_token(token: str) -> str:
+    # Store only a digest; the one-time bearer secret remains with the client.
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
