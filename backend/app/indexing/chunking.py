@@ -44,5 +44,6 @@ def chunk_markdown(markdown: str, max_chars: int = 1200, overlap: int = 150) -> 
                 chunks.append(Chunk(f"chunk-{len(chunks):06d}", value, section, len(chunks)))
             if end >= len(text):
                 break
+            # Overlap preserves context for passages that cross a chunk boundary.
             start = max(end - overlap, start + 1)
     return chunks
