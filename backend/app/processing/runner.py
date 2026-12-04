@@ -166,6 +166,7 @@ async def retry_or_fail(job_id: UUID, lease_token: UUID, error_code: str) -> Non
         job.lease_expires_at = None
         job.lease_token = None
         if job.attempt_count < settings.processing_max_attempts:
+            # Exponential backoff spaces retries while the attempt limit bounds total work.
             delay_seconds = min(300, 2 ** max(0, job.attempt_count - 1))
             job.status = "queued"
             job.next_attempt_at = datetime.now(UTC) + timedelta(seconds=delay_seconds)
