@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 async def dispatch_processing_job(job_id: UUID) -> bool:
+    # Persisted queued jobs stay discoverable by reconciliation when the broker is down.
     """Publish a persisted job; leave it discoverable if the broker is unavailable."""
     try:
         await job_dispatcher.enqueue_processing(job_id)
