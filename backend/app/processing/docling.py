@@ -16,6 +16,7 @@ class DoclingProcessor:
     """Thin synchronous boundary around Docling, called from a worker thread."""
 
     def process(self, source: Path) -> ParsedDocument:
+        # Import on demand so API-only deployments can start without parser extras loaded.
         try:
             from docling.document_converter import DocumentConverter
         except ImportError as error:
