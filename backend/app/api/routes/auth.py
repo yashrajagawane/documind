@@ -103,6 +103,7 @@ async def refresh(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required."
         )
+    # Lock the matching session so two simultaneous refreshes cannot both rotate it.
     row = await db.execute(
         select(RefreshSession, User)
         .join(User, User.id == RefreshSession.user_id)
