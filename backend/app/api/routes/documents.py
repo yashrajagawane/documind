@@ -301,6 +301,7 @@ async def delete_document(
         )
         .values(status="cancelled", lease_token=None, lease_expires_at=None)
     )
+    # Commit the deleting state before external cleanup so a failed DELETE can be retried safely.
     await db.commit()
 
     try:
