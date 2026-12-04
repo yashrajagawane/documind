@@ -27,6 +27,7 @@ export interface UploadQueueItem {
 }
 
 const ALLOWED_EXTENSIONS = [".pdf", ".docx", ".xlsx", ".pptx", ".txt", ".csv", ".md"];
+// Mirror the server limit for quick feedback; the backend remains authoritative.
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024; // 25MB
 
 export function formatBytes(bytes: number): string {
