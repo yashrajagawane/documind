@@ -48,6 +48,7 @@ class S3Storage:
         self, source: BinaryIO, key: str, max_bytes: int, suffix: str
     ) -> tuple[int, str]:
         safe_key = validate_object_key(key)
+        # Stage locally to validate size and checksum before sending bytes to object storage.
         with tempfile.TemporaryDirectory(prefix="documind-upload-") as directory:
             path = Path(directory) / "upload"
             try:
