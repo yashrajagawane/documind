@@ -13,6 +13,7 @@ from app.storage.local import LocalStorage, StorageError
 
 
 def validate_object_key(key: str) -> str:
+    # Reject traversal before a key is passed to the object-store client.
     normalized = PurePosixPath(key)
     if not key or key.startswith("/") or ".." in normalized.parts:
         raise StorageError("Storage key is invalid.")
