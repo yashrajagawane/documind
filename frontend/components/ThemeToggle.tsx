@@ -5,6 +5,7 @@ import { useTheme } from "@/lib/theme-context";
 export function ThemeToggle({ className = "" }: Readonly<{ className?: string }>) {
   const { theme, toggleTheme } = useTheme();
   const nextTheme = theme === "dark" ? "light" : "dark";
+  // Label the action with the destination theme for screen readers and tooltips.
 
   return (
     <button
