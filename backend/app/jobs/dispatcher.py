@@ -19,6 +19,7 @@ class InProcessJobDispatcher:
 
 
 def build_job_dispatcher() -> JobDispatcher:
+    # Keep the local development queue easy to run while production can select durable Celery.
     from app.core.config import get_settings
 
     settings = get_settings()
