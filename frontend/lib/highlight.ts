@@ -4,6 +4,7 @@
  */
 
 function escapeHtml(str: string): string {
+  // Escape source text before inserting syntax spans so code samples cannot become markup.
   return str
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
