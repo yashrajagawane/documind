@@ -5,6 +5,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 
 def error_response(request: Request, status_code: int, code: str, message: str) -> JSONResponse:
+    # A consistent envelope lets clients display errors without parsing framework details.
     return JSONResponse(
         status_code=status_code,
         content={
