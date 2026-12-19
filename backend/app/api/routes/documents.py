@@ -161,6 +161,7 @@ async def get_document(
 async def get_owned_document(
     document_id: UUID, user_id: UUID, db: AsyncSession
 ) -> Document:
+    # Include the owner in the lookup so IDs cannot be used to access another user's document.
     document = await db.scalar(
         select(Document).where(Document.id == document_id, Document.user_id == user_id)
     )
