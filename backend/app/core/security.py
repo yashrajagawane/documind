@@ -34,6 +34,7 @@ def create_access_token(user_id: UUID, settings: Settings | None = None) -> str:
 
 
 def decode_access_token(token: str, settings: Settings | None = None) -> UUID | None:
+    # Access tokens are short-lived; refresh credentials use a separate database-backed flow.
     settings = settings or get_settings()
     try:
         payload = jwt.decode(token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm])
