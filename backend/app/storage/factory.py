@@ -8,6 +8,7 @@ class StorageConfigurationError(RuntimeError):
 
 
 def get_storage() -> PrivateStorage:
+    # Routes depend on the storage contract, so deployment config selects the concrete adapter.
     settings = get_settings()
     if settings.storage_backend == "local":
         return LocalStorage(settings.storage_dir)
