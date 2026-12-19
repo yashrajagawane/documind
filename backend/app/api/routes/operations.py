@@ -26,6 +26,7 @@ async def metrics_endpoint(
         else None
     )
     supplied_token = x_metrics_token or bearer_token
+    # Hide the endpoint when it is unconfigured or unauthorized to limit discovery.
     if not configured_token or not supplied_token:
         raise HTTPException(status_code=404, detail="Not found.")
     if not secrets.compare_digest(configured_token, supplied_token):
