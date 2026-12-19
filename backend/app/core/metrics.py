@@ -32,6 +32,7 @@ class MetricsRegistry:
         self._observations[(name, normalized)] = (total + value, count + 1)
 
     def render_prometheus(self) -> str:
+        # Sort names and labels so scrapes stay deterministic and easy to diff.
         lines: list[str] = []
         metric_names = sorted(
             {name for name, _ in self._counters}
