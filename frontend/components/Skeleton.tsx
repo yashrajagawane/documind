@@ -30,6 +30,7 @@ export function Skeleton({
 }
 
 export function DocumentListSkeleton({ count = 3 }: Readonly<{ count?: number }>) {
+  // Keep the loading placeholder shaped like the list to reduce layout shift.
   return (
     <div className="doc-list-skeleton" aria-busy="true" aria-label="Loading documents">
       <span className="sr-only">Loading documents…</span>
