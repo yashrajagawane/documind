@@ -24,6 +24,7 @@ def recover_and_dispatch_jobs() -> int:
 
 
 async def _recover_and_dispatch_jobs() -> int:
+    # Reconcile expired claims before republishing queued work to the broker.
     await recover_expired_processing_leases()
     settings = get_settings()
     now = datetime.now(UTC)

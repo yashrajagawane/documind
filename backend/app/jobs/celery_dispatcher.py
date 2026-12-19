@@ -9,6 +9,7 @@ class CeleryJobDispatcher:
         self.app = Celery("documind", broker=broker_url)
 
     async def enqueue_processing(self, job_id: UUID) -> None:
+        # Celery receives only the durable job ID; its worker reloads current state from the database.
         await asyncio.to_thread(
             self.app.send_task,
             "app.jobs.tasks.process_document",

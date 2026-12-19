@@ -29,6 +29,7 @@ export function WorkspaceSplitter({
   const [isDragging, setIsDragging] = useState(false);
   const isDraggingRef = useRef(false);
 
+  // Keep the panel inside usable bounds so neither pane can disappear during resizing.
   const clamp = useCallback(
     (targetWidth: number) => {
       const windowWidth = typeof window !== "undefined" ? window.innerWidth : 1440;

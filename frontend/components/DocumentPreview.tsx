@@ -82,6 +82,7 @@ export function DocumentPreview({
     try {
       const blob = await apiDownload(`/documents/${requestedDocumentId}/raw`, accessToken);
       const url = URL.createObjectURL(blob);
+      // A user may have switched documents while the download was in flight.
       if (requestGeneration !== rawRequestGeneration.current) {
         URL.revokeObjectURL(url);
         return;

@@ -10,6 +10,7 @@ export function StatusBadge({ status, stage, progress = 0 }: Readonly<StatusBadg
   const normalizedStatus = status.toLowerCase();
   const chipClass = `status-chip status-${normalizedStatus}`;
 
+  // Show both values when the worker stage adds detail beyond the high-level document state.
   const label = stage && stage !== normalizedStatus ? `${status} (${stage})` : status;
   const progressLabel = `Processing progress for ${stage || status}: ${progress}%`;
 

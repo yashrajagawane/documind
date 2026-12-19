@@ -52,6 +52,7 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
     }
   }, []);
 
+  // Keep API refresh and expiry callbacks connected to the latest React auth state.
   useEffect(() => {
     registerAuthCallbacks({
       onTokenRefreshed: (auth) => {

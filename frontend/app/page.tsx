@@ -532,6 +532,7 @@ function DocumentWorkspace({ accessToken, userEmail, onSignOut }: Readonly<Works
     setMessages(docId, (prev) => [...prev, assistantMessage]);
 
     try {
+      // Send bounded context so each request stays within the server's conversation window.
       const history = messages.slice(-12).map((m) => ({ role: m.role, content: m.content }));
 
       for await (const { event, data } of apiStreamSSE(

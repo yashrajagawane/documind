@@ -26,6 +26,7 @@ export function unregisterAuthCallbacks() {
 }
 
 async function coordinateTokenRefresh(): Promise<string | null> {
+  // Share one refresh request across concurrent 401 responses to avoid token-rotation races.
   if (refreshPromise) {
     return refreshPromise;
   }

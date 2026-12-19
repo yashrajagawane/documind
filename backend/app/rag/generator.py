@@ -12,6 +12,7 @@ class GenerationUnavailable(Exception):
 
 class GeminiGenerator:
     async def answer(self, prompt: str) -> str:
+        # Run the synchronous provider SDK off the event loop to keep API requests responsive.
         settings = get_settings()
         if not settings.gemini_api_key:
             raise GenerationUnavailable("GENERATION_UNAVAILABLE")

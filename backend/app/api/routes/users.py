@@ -16,6 +16,7 @@ async def me(
     user_id: UUID = Depends(get_current_user_id),
     db: AsyncSession = Depends(get_db_session),
 ) -> User:
+    # The public response schema deliberately omits password hashes and internal fields.
     user = await db.get(User, user_id)
     if not user:
         raise HTTPException(

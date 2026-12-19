@@ -43,6 +43,7 @@ export function ChatPanel({
     const el = scrollAreaRef.current;
     if (!el) return;
     const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+    // Pause automatic scrolling when the reader is reviewing earlier messages.
     userScrolledUpRef.current = !atBottom;
   }, []);
 

@@ -86,6 +86,7 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_deployment_secrets(self) -> "Settings":
+        # Fail during startup on unsafe production defaults instead of accepting them at runtime.
         if self.storage_backend not in {"local", "s3"}:
             raise ValueError("STORAGE_BACKEND must be either local or s3.")
         if self.rate_limit_backend not in {"memory", "redis"}:

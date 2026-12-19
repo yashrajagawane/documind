@@ -31,6 +31,7 @@ async def recover_expired_processing_leases(now: datetime | None = None) -> int:
             .with_for_update(of=ProcessingJob, skip_locked=True)
         )
         for job, document in rows.all():
+            # The lease expired, so this worker no longer owns the right to finalize the job.
             outcome = recovery_outcome(job.attempt_count, settings.processing_max_attempts)
             job.status = outcome
             job.lease_expires_at = None

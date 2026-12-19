@@ -7,6 +7,7 @@ import { AuthProvider } from "@/lib/auth-context";
 import { ThemeProvider } from "@/lib/theme-context";
 
 export function AppProviders({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Keep one query cache for the lifetime of the app rather than recreating it on rerenders.
   const [queryClient] = useState(
     () =>
       new QueryClient({
