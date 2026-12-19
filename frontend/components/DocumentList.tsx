@@ -116,7 +116,7 @@ export function DocumentList({
   const [statusFilter, setStatusFilter] = useState<"all" | "ready" | "processing" | "failed">("all");
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Keyboard shortcut: '/' focuses the search input when not typing in form controls
+  // Avoid stealing '/' from text fields while keeping library search available as a shortcut.
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
