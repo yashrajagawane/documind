@@ -37,6 +37,7 @@ export function DocumentPreview({
   const rawRequestGeneration = useRef(0);
 
   useEffect(() => {
+    // A new selection starts with a clean tab, mode, and error state.
     rawRequestGeneration.current += 1;
     setActiveTab("markdown");
     setViewMode("rendered");
@@ -82,7 +83,8 @@ export function DocumentPreview({
     try {
       const blob = await apiDownload(`/documents/${requestedDocumentId}/raw`, accessToken);
       const url = URL.createObjectURL(blob);
-      // A user may have switched documents while the download was in flight.
+      // If selection changed during download, revoke the unowned URL instead of
+      // attaching the previous file to the current preview.
       if (requestGeneration !== rawRequestGeneration.current) {
         URL.revokeObjectURL(url);
         return;
