@@ -35,6 +35,7 @@ class EmbeddingService:
 
 
 class QdrantIndexer:
+    """Create and query vector points tagged with required tenant and document IDs."""
     def __init__(self) -> None:
         self.settings = get_settings()
         self.embeddings = EmbeddingService()
@@ -53,7 +54,8 @@ class QdrantIndexer:
             raise IndexingUnavailable("VECTOR_INDEX_UNAVAILABLE") from error
         if not chunks:
             return
-        # Embedding is CPU-bound; keep model inference from blocking the async worker loop.
+        # The synchronous model is CPU-heavy. Run inference in a thread so the async
+        # worker can continue handling database and vector I/O.
         vectors = await asyncio.to_thread(self.embeddings.embed, [chunk.text for chunk in chunks])
         client = AsyncQdrantClient(
             url=self.settings.qdrant_url, api_key=self.settings.qdrant_api_key
