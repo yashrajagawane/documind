@@ -14,8 +14,8 @@ class RetrievedChunk:
 
 
 def _escape_prompt_value(value: str) -> str:
-    # JSON escaping keeps document and chat text from breaking the prompt's structural markers.
     """Escape user/document text so it cannot close the surrounding prompt fences."""
+    # Preserve ordinary text while encoding quotes, control characters, and delimiters as data.
     encoded = json.dumps(value, ensure_ascii=False)[1:-1]
     return encoded.replace("<", "\\u003c").replace(">", "\\u003e")
 
@@ -25,6 +25,7 @@ def build_grounded_prompt(
     chunks: list[RetrievedChunk],
     history: list[tuple[str, str]] | None = None,
 ) -> str:
+    # Label evidence blocks so model responses can be grounded in stable source boundaries.
     evidence = "\n\n".join(
         f"[SOURCE {index}] section={_escape_prompt_value(chunk.section or 'unknown')}\n"
         f"{_escape_prompt_value(chunk.text)}"
