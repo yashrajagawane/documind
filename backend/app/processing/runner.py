@@ -19,6 +19,8 @@ storage = get_storage()
 
 
 async def run_processing_job(job_id: UUID) -> None:
+    # Claim with a conditional update so duplicate broker deliveries cannot start two
+    # workers for one job. The lease token guards later state transitions.
     lease_token = uuid4()
     async with AsyncSessionFactory() as db:
         now = datetime.now(UTC)
@@ -66,8 +68,8 @@ async def run_processing_job(job_id: UUID) -> None:
             parsed = await asyncio.to_thread(processor.process, source)
             from app.indexing.runner import index_artifact
 
-            # A document is not ready for grounded chat until its index is durable.
-            # Let indexing failures enter the same bounded retry path as parse failures.
+            # Mark the document ready only after parsing and vector indexing both succeed.
+            # Index failures use the same bounded retry path as parser failures.
             await index_artifact(user_id, document_id, 1, parsed.markdown)
         async with AsyncSessionFactory() as db:
             finalized = await db.execute(
