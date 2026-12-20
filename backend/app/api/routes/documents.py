@@ -161,7 +161,8 @@ async def get_document(
 async def get_owned_document(
     document_id: UUID, user_id: UUID, db: AsyncSession
 ) -> Document:
-    # Include the owner in the lookup so IDs cannot be used to access another user's document.
+    # Apply ownership in SQL itself. A foreign ID looks like a missing ID, and another
+    # user's record is never loaded into application code.
     document = await db.scalar(
         select(Document).where(Document.id == document_id, Document.user_id == user_id)
     )
