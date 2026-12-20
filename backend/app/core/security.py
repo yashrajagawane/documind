@@ -21,6 +21,7 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 
 def create_access_token(user_id: UUID, settings: Settings | None = None) -> str:
+    # Access tokens carry identity and expiry; refresh credentials use a separate rotation flow.
     settings = settings or get_settings()
     now = datetime.now(UTC)
     payload = {
@@ -34,7 +35,7 @@ def create_access_token(user_id: UUID, settings: Settings | None = None) -> str:
 
 
 def decode_access_token(token: str, settings: Settings | None = None) -> UUID | None:
-    # Access tokens are short-lived; refresh credentials use a separate database-backed flow.
+    # Invalid, expired, and wrong-purpose tokens all return no identity to the route layer.
     settings = settings or get_settings()
     try:
         payload = jwt.decode(token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm])
