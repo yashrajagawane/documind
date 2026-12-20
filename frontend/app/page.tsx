@@ -506,7 +506,8 @@ function DocumentWorkspace({ accessToken, userEmail, onSignOut }: Readonly<Works
     const docId = preview.id;
     setMobileTab("chat");
 
-    // Create a new AbortController for this generation
+    // Give each answer its own controller so stop and document switching cancel only
+    // this stream without affecting unrelated requests.
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
@@ -532,7 +533,8 @@ function DocumentWorkspace({ accessToken, userEmail, onSignOut }: Readonly<Works
     setMessages(docId, (prev) => [...prev, assistantMessage]);
 
     try {
-      // Send bounded context so each request stays within the server's conversation window.
+      // Keep recent turns in each payload; older messages remain visible but do not
+      // grow every request or exceed the backend history limit.
       const history = messages.slice(-12).map((m) => ({ role: m.role, content: m.content }));
 
       for await (const { event, data } of apiStreamSSE(
