@@ -6,6 +6,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    """Environment-backed runtime settings validated before requests or workers start.
+
+    Central validation catches unsafe deployment defaults during startup instead of
+    allowing partially configured production services to accept traffic.
+    """
     """Runtime configuration loaded only from environment variables or `.env`."""
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
@@ -86,7 +91,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_deployment_secrets(self) -> "Settings":
-        # Fail during startup on unsafe production defaults instead of accepting them at runtime.
+        # Deployed environments must opt into secure cookies, HTTPS origins, private storage,
+        # and protected vector access; development defaults remain local-friendly.
         if self.storage_backend not in {"local", "s3"}:
             raise ValueError("STORAGE_BACKEND must be either local or s3.")
         if self.rate_limit_backend not in {"memory", "redis"}:
