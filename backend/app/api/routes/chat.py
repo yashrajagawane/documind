@@ -16,6 +16,9 @@ from app.schemas.chat import ChatRequest, ChatResponse, Citation
 
 router = APIRouter(prefix="/documents")
 
+# Both endpoints retrieve evidence first. Citations stay server-owned, while the
+# model sees only selected passages and bounded conversation history.
+
 
 @router.post("/{document_id}/chat", response_model=ChatResponse)
 async def chat(
