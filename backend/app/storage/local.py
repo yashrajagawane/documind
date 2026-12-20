@@ -28,7 +28,8 @@ class LocalStorage:
         self.root.mkdir(parents=True, exist_ok=True)
 
     def _resolve(self, key: str) -> Path:
-        # Resolve symlinks and traversal before any operation touches the filesystem.
+        # Resolve before opening: this catches traversal through symlinks as well as '..'
+        # segments written directly in the supplied storage key.
         path = (self.root / PurePosixPath(key)).resolve()
         if path != self.root and self.root not in path.parents:
             raise StorageError("Storage key escaped the private storage root.")
@@ -60,6 +61,7 @@ class LocalStorage:
     def _save_stream(
         source: BinaryIO, path: Path, max_bytes: int, suffix: str
     ) -> tuple[int, str]:
+        # Use a temporary sibling so interrupted or rejected uploads never look complete.
         digest = hashlib.sha256()
         total = 0
         temporary = path.with_name(f".{path.name}.uploading")
