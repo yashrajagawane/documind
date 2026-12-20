@@ -24,7 +24,8 @@ def recover_and_dispatch_jobs() -> int:
 
 
 async def _recover_and_dispatch_jobs() -> int:
-    # Reconcile expired claims before republishing queued work to the broker.
+    # First reclaim work abandoned by dead workers, then find queued jobs that were
+    # never published or whose previous broker handoff became stale.
     await recover_expired_processing_leases()
     settings = get_settings()
     now = datetime.now(UTC)
@@ -43,6 +44,7 @@ async def _recover_and_dispatch_jobs() -> int:
             .order_by(ProcessingJob.created_at)
             .limit(500)
         )
+        # Copy IDs before leaving the session; each dispatch is handled independently below.
         pending = list(job_ids)
     for job_id in pending:
         await dispatch_processing_job(job_id)
