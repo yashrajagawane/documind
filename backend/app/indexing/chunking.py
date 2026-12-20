@@ -11,7 +11,11 @@ class Chunk:
 
 
 def chunk_markdown(markdown: str, max_chars: int = 1200, overlap: int = 150) -> list[Chunk]:
-    """Split markdown predictably while keeping headings and table rows together."""
+    """Split Markdown into stable retrieval units while preserving section context.
+
+    IDs follow document order for readable, repeatable citations. Overlap reduces
+    context loss when a passage crosses a chunk boundary.
+    """
     if max_chars <= 0 or overlap < 0 or overlap >= max_chars:
         raise ValueError("Chunk limits are invalid.")
     sections: list[tuple[str | None, str]] = []
