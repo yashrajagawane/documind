@@ -15,6 +15,8 @@ def recovery_outcome(attempt_count: int, max_attempts: int) -> str:
 
 async def recover_expired_processing_leases(now: datetime | None = None) -> int:
     """Requeue abandoned claims, or fail them after their bounded retry budget."""
+    # A lease is a time-limited worker claim. Expiry makes the job eligible for
+    # another attempt, while the attempt counter prevents endless automatic retries.
     settings = get_settings()
     checked_at = now or datetime.now(UTC)
     recovered = 0
@@ -31,7 +33,7 @@ async def recover_expired_processing_leases(now: datetime | None = None) -> int:
             .with_for_update(of=ProcessingJob, skip_locked=True)
         )
         for job, document in rows.all():
-            # The lease expired, so this worker no longer owns the right to finalize the job.
+            # Clear the token before dispatch so a late worker cannot finalize this attempt.
             outcome = recovery_outcome(job.attempt_count, settings.processing_max_attempts)
             job.status = outcome
             job.lease_expires_at = None
