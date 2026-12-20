@@ -21,7 +21,11 @@ def validate_object_key(key: str) -> str:
 
 
 class S3Storage:
-    """Private S3-compatible storage; file transfers stay off the event loop."""
+    """Private S3-compatible storage with blocking transfers isolated from the event loop.
+
+    Uploads pass through the local adapter first to apply the same size and file-signature
+    checks before bytes leave the service.
+    """
 
     def __init__(self) -> None:
         settings = get_settings()
