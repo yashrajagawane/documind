@@ -26,7 +26,8 @@ export function unregisterAuthCallbacks() {
 }
 
 async function coordinateTokenRefresh(): Promise<string | null> {
-  // Share one refresh request across concurrent 401 responses to avoid token-rotation races.
+  // Several requests can expire together. Share one refresh promise so the rotating
+  // cookie is exchanged once, then retry each caller with the returned access token.
   if (refreshPromise) {
     return refreshPromise;
   }
@@ -129,6 +130,7 @@ export async function* apiStreamSSE(
   retryCount = 0,
   signal?: AbortSignal,
 ): AsyncGenerator<SSEEvent> {
+  // Network chunks can split both UTF-8 characters and SSE events, so parse a text buffer.
   const headers = new Headers();
   headers.set("Content-Type", "application/json");
   headers.set("Accept", "text/event-stream");
