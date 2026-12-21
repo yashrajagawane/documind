@@ -27,7 +27,8 @@ import type {
   DocumentSummary,
 } from "@/lib/types";
 
-/* ──────────────────────────────────────────────────────────────────
+/*
+ ──────────────────────────────────────────────────────────────────
    Root page — shows auth form or workspace shell
 ────────────────────────────────────────────────────────────────── */
 export default function HomePage() {
