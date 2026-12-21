@@ -207,6 +207,7 @@ describe("HomePage Authentication Form & Onboarding", () => {
       signOut: mockSignOut,
     });
 
+
     vi.mocked(api.apiFetch).mockImplementation((path) => {
       if (path === "/documents") {
         return Promise.resolve([
