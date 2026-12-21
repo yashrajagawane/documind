@@ -44,3 +44,4 @@ describe("ThemeToggle Component and Theme System", () => {
     expect(localStorage.getItem("documind-theme")).toBe("dark");
   });
 });
+
