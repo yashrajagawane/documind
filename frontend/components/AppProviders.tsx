@@ -31,6 +31,7 @@ export function AppProviders({ children }: Readonly<{ children: React.ReactNode 
       })
   );
 
+
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
