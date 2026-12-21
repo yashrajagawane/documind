@@ -74,7 +74,7 @@ describe("DocumentPreview Accessibility and Interactions", () => {
   });
 
   it("supports arrow key navigation across tabs", () => {
-    render(<DocumentPreview preview={mockPreview} onDownload={vi.fn()} />);
+    render(<DocumentPreview preview={mockPreview} onDownload={vi.fn()} />); 
 
     const markdownTab = screen.getByRole("tab", { name: "Markdown Content" });
     const tablesTab = screen.getByRole("tab", { name: /Extracted Tables/i });
